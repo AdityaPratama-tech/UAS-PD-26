@@ -4,7 +4,7 @@
 
 Pemenuhan Projek UAS Mata Kuliah Pemrograman Dasar 2026
 
-Dosen Pengampu: (nama dosen)
+Dosen Pengampu: Sabrina Amelialevi, S.Kom., M.Kom.
 
 Anggota Kelompok:
 1. A Ditya Ananda Pratama - 26031554010

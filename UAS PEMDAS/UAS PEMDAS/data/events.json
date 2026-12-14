@@ -1,0 +1,108 @@
+[
+    {
+        "id": 1,
+        "nama": "Pelatihan Data Analyst",
+        "kategori": "Workshop",
+        "bidang": "Teknologi",
+        "tanggal": "2027-02-12",
+        "jam_mulai": "07:00",
+        "jam_selesai": "16:00",
+        "biaya": 30000,
+        "rekening": "BRI 0021-01-004567-53-1 a.n. Panitia Data Analyst UNESA",
+        "lokasi": "E2",
+        "deadline": "2027-02-01",
+        "deskripsi": "Pelatihan Data Analist\nNarahubung : \nWA: 089624572959",
+        "poster": "posters\\poster_1.png",
+        "peserta": []
+    },
+    {
+        "id": 2,
+        "nama": "Workshop Data Wrangling",
+        "kategori": "Workshop",
+        "bidang": "Data",
+        "tanggal": "2027-01-10",
+        "jam_mulai": "08:00",
+        "jam_selesai": "17:00",
+        "biaya": 30000,
+        "rekening": "BCA 0881-234-567 a.n. Panitia Data Wrangling UNESA",
+        "lokasi": "Gedung E2",
+        "deadline": "2027-01-05",
+        "deskripsi": "Workshop Data Wrangling\nNarahubung : \nWA : 087231245728",
+        "poster": "posters\\poster_2.png",
+        "peserta": [
+            {
+                "nama": "A Ditya AP",
+                "email": "mahasiswa@mhs.unesa.ac.id",
+                "nim": "23214532098",
+                "prodi": "Sains Data",
+                "fakultas": "FMIPA",
+                "no_hp": "089473628912",
+                "bukti_tf": "bukti_tf\\bukti_e2_23214532098_20261214194034.png",
+                "status_bayar": "Disetujui",
+                "catatan_bayar": "",
+                "waktu_daftar": "14-12-2026 19:40"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "nama": "Fun Match Volleyball Mahasiswa",
+        "kategori": "Kompetisi",
+        "bidang": "Olahraga",
+        "tanggal": "2027-02-20",
+        "jam_mulai": "15:00",
+        "jam_selesai": "19:30",
+        "biaya": 0,
+        "rekening": "",
+        "lokasi": "Gor Voli UNESA Lidah Wetan",
+        "deadline": "2027-02-15",
+        "deskripsi": "Fun Match Volleyball Mahasiswa\nNarahubung : \nWA : 094327483064",
+        "poster": "posters\\poster_3.png",
+        "peserta": [
+            {
+                "nama": "Andrean MP",
+                "email": "mahasiswa@mhs.unesa.ac.id",
+                "nim": "26895431053",
+                "prodi": "Sains Data",
+                "fakultas": "FMIPA",
+                "no_hp": "378490193872",
+                "bukti_tf": null,
+                "status_bayar": "Gratis",
+                "catatan_bayar": "",
+                "waktu_daftar": "14-12-2026 19:41"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "nama": "Morning Run & Streching Bareng",
+        "kategori": "Komunitas",
+        "bidang": "Kesehatan",
+        "tanggal": "2027-01-17",
+        "jam_mulai": "06:00",
+        "jam_selesai": "09:00",
+        "biaya": 0,
+        "rekening": "",
+        "lokasi": "Kampus UNESA Lidah Wetan",
+        "deadline": "2027-01-14",
+        "deskripsi": "Morning Run & Streching Bareng\nNarahubung : \nWA : 089435275843",
+        "poster": "posters\\poster_4.png",
+        "peserta": []
+    },
+    {
+        "id": 5,
+        "nama": "Kelas Sketsa Katakter & Ilustrasi Digital",
+        "kategori": "Workshop",
+        "bidang": "Seni & Desain",
+        "tanggal": "2027-02-09",
+        "jam_mulai": "10:00",
+        "jam_selesai": "14:00",
+        "biaya": 10000,
+        "rekening": "DANA / SeaBank 089432589310 a.n. Panitia Kelas Seni",
+        "lokasi": "Ruang Kreatif Mahasiswa",
+        "deadline": "2027-02-07",
+        "deskripsi": "Ayo tambah relasi dan pengalaman di Kelas Seni\nNarahubung : \nWA : 089432589310",
+        "poster": "posters\\poster_5.png",
+        "peserta": []
+    }
+]

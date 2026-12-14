@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "nama": "Mahasiswa Demo",
+        "email": "mahasiswa@mhs.unesa.ac.id",
+        "password": "12345",
+        "role": "mahasiswa"
+    },
+    {
+        "id": 2,
+        "nama": "Penyelenggara Demo",
+        "email": "panitia@acara.ac.id",
+        "password": "12345",
+        "role": "penyelenggara"
+    }
+]

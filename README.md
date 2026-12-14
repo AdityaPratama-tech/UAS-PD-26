@@ -95,9 +95,4 @@ Gunakan salah satu akun berikut untuk mencoba aplikasi:
 
 > **Tips:** Halaman *Login* juga menyediakan tombol **Demo Mahasiswa** dan **Demo Penyelenggara** untuk pengisian otomatis.
 
-Anggota Kelompok:
-1. A Ditya Ananda Pratama - 26031554010
-2. Andrean Massrie Putra - 26031554083
-3. Qonita Ghevarina - 26031554110
-
 Dosen pengampu: Sabrina Amelialevi, S.Kom, M.Kom

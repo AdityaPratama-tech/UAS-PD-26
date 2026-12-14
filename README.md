@@ -64,20 +64,24 @@ EventRadar-UNESA/
 
 ---
 
-### Cara Menjalankan
+## Cara Instalasi dan Menjalankan Aplikasi
 
-1. **Clone repository ini** (atau unduh ZIP lalu ekstrak):
+1. **Clone repository ini** (atau unduh sebagai ZIP lalu ekstrak):
+   ```bash
+   git clone [https://github.com/AdityaPratama-tech/UAS-PD-26.git](https://github.com/AdityaPratama-tech/UAS-PD-26.git)
+   cd UAS-PD-26
+   ```
 
-```bash
-git clone [https://github.com/AdityaPratama-tech/UAS-PD-26.git](https://github.com/AdityaPratama-tech/UAS-PD-26.git)
-cd UAS-PD-26
-Bash
-pip install pillow
-Masuk ke direktori kode proyek yang berisi main.py dan jalankan aplikasi:
+2. **Instal pustaka yang dibutuhkan:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Bash
-cd "UAS PEMDAS/UAS PEMDAS"
-python main.py
+3. **Jalankan aplikasi:**
+   ```bash
+  cd "UAS PEMDAS/UAS PEMDAS"
+  python main.py
+   ```
 
 ---
 

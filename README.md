@@ -6,18 +6,16 @@
 
 ---
 
----
+## Informasi Akademik & Tim Penyusun
 
-**Dosen Pengampu**
-Sabrina Amelialevi, S.Kom, M.Kom
+* **Mata Kuliah:** Pemrograman Dasar — Kelas 2026D
+* **Program Studi / Fakultas:** S1 Sains Data, FMIPA — Universitas Negeri Surabaya (UNESA)
+* **Dosen Pengampu:** Sabrina Amelialevi, S.Kom, M.Kom
+* **Kelompok:** Kelompok 4 (2026)
 
----
-
-## Tim Penyusun
-
-**Kelompok 4 — Kelas 2026D**  
-Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)  
-Universitas Negeri Surabaya (UNESA) — 2026
+| Nama Anggota | NIM |
+| :--- | :--- |
+| ... | ... |
 
 | Nama Anggota | NIM |
 | :--- | :--- |

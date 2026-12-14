@@ -68,8 +68,8 @@ EventRadar-UNESA/
 
 1. **Clone repository ini** (atau unduh sebagai ZIP lalu ekstrak):
    ```bash
-   git clone https://github.com/username-kamu/EventRadar-UNESA.git
-   cd EventRadar-UNESA
+  [ git clone https://github.com/username-kamu/EventRadar-UNESA.git
+   cd EventRadar-UNESA](https://github.com/AdityaPratama-tech/UAS-PD-26/blob/main/UAS%20PEMDAS.zip)
    ```
 
 2. **Instal pustaka yang dibutuhkan:**

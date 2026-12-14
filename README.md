@@ -15,10 +15,6 @@
 
 | Nama Anggota | NIM |
 | :--- | :--- |
-| ... | ... |
-
-| Nama Anggota | NIM |
-| :--- | :--- |
 | A Ditya Ananda Pratama | 26031554010 |
 | Andrean Massrie Putra | 26031554083 |
 | Qonita Ghevarina | 26031554110 |

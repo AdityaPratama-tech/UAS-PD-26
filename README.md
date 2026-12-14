@@ -26,24 +26,25 @@
 Aplikasi ini menerapkan sistem **Role-Based Access Control (RBAC)** berdasarkan domain email saat *login*:
 
 ### 1. Peran Mahasiswa (`@mhs.unesa.ac.id`)
-* **Dashboard Ringkasan:** Menampilkan statistik Total Acara, Acara Gratis, Acara Diikuti, serta 5 acara mendatang terdekat.
-* **Jelajahi Acara, Pencarian & Filter:** Menelusuri daftar acara lengkap dengan poster, pencarian kata kunci (nama, lokasi, kategori, bidang), serta filter (*Semua Acara*, *Gratis*, *Berbayar*).
-* **Kalender Acara Interaktif:** Tampilan kalender bulanan yang menandai tanggal kegiatan beserta rincian jadwal harian.
-* **Rekomendasi Acara:** Menampilkan saran acara yang belum pernah diikuti oleh mahasiswa.
-* **Pendaftaran & Pembatalan Acara:** Formulir pendaftaran tervalidasi (NIM, No. HP/WhatsApp, anti-duplikasi, dan cek *deadline*) serta menu **Pendaftaran Saya** untuk memantau atau membatalkan pendaftaran.
+- **Dashboard Ringkasan:** Menampilkan statistik Total Acara, Acara Gratis, Acara Diikuti, serta 5 acara mendatang terdekat.
+- **Jelajahi Acara, Pencarian & Filter:** Menelusuri daftar acara lengkap dengan poster, pencarian kata kunci (nama, lokasi, kategori, bidang), serta filter (*Semua Acara*, *Gratis*, *Berbayar*).
+- **Kalender Acara Interaktif:** Tampilan kalender bulanan yang menandai tanggal kegiatan beserta rincian jadwal harian.
+- **Rekomendasi Acara:** Menampilkan saran acara yang belum pernah diikuti oleh mahasiswa.
+- **Pendaftaran & Pembatalan Acara:** Formulir pendaftaran tervalidasi (NIM, Program Studi/Prodi, Fakultas, No. HP/WhatsApp, anti-duplikasi, dan cek *deadline*) serta menu **Pendaftaran Saya** untuk memantau atau membatalkan pendaftaran.
+- **Alur Acara Berbayar & Bukti Transfer:** Mendukung pendaftaran acara berbayar beserta pengunggahan/penyimpanan berkas bukti transfer ke direktori `bukti_tf/`.
 
 ### 2. Peran Penyelenggara (`@acara.ac.id`)
-* **Dashboard Statistik:** Menampilkan Total Acara, Acara Gratis, dan akumulasi Total Pendaftar.
-* **Manajemen Acara (CRUD):** Menambah acara baru, menyunting informasi acara tanpa menghapus data peserta terdaftar, menghapus acara, serta mengunggah gambar poster ke folder lokal.
-* **Pantau Daftar Peserta:** Melihat daftar lengkap mahasiswa yang terdaftar pada setiap acara beserta NIM, email, nomor HP, dan waktu pendaftaran.
-* **Export JSON:** Mengekspor salinan data seluruh acara ke berkas `.json`.
-
+- **Dashboard Statistik:** Menampilkan Total Acara, Acara Gratis, dan akumulasi Total Pendaftar.
+- **Manajemen Acara (CRUD):** Menambah acara baru, menyunting informasi acara tanpa menghapus data peserta terdaftar, menghapus acara, serta mengunggah gambar poster ke folder lokal.
+- **Pantau Daftar Peserta:** Melihat daftar lengkap mahasiswa yang terdaftar pada setiap acara beserta NIM, Program Studi/Prodi, Fakultas, email, nomor HP, status/bukti transfer (untuk acara berbayar), dan waktu pendaftaran.
+- **Export JSON:** Mengekspor salinan data seluruh acara ke berkas `.json`.
 ---
 
 ## Struktur Proyek
 
 ```text
 EventRadar-UNESA/
+├── bukti_tf/             # Penyimpanan lokal berkas bukti transfer pendaftaran acara berbayar
 ├── data/
 │   ├── events.json       # Penyimpanan lokal data acara & daftar peserta
 │   └── users.json        # Data akun demo
@@ -60,7 +61,7 @@ EventRadar-UNESA/
 ## Persyaratan Sistem
 
 * **Python 3.8** atau versi lebih baru
-* Pustaka eksternal: **Pillow** (untuk pemrosesan gambar poster)
+* Pustaka eksternal: Pillow (untuk pemrosesan gambar poster dan bukti transfer)
 * Pustaka standar Python: `tkinter`, `json`, `os`, `shutil`, `calendar`, `datetime`
 
 ---

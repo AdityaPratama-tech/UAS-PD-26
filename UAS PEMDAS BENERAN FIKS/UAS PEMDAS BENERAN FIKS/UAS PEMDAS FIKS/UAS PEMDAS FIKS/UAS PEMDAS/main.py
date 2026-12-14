@@ -8,11 +8,13 @@ from datetime import date, datetime
 
 # ================= 0. PENGATURAN, TEMA MODERN & FUNGSI BANTUAN =================
 
+# Inisialisasi jendela utama aplikasi Tkinter
 root = tk.Tk()
 root.title("EventRadar — UNESA")
 root.geometry("1260x790")
 root.minsize(1000, 640)
 
+# Menyiapkan folder data & poster relatif terhadap lokasi file ini
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
 POSTER = os.path.join(BASE, "posters")
@@ -20,7 +22,7 @@ FILE = os.path.join(DATA, "events.json")
 os.makedirs(DATA, exist_ok=True)
 os.makedirs(POSTER, exist_ok=True)
 
-# Palet Warna Editorial Modern (Alabaster + Midnight Obsidian + Deep Indigo)
+# Konstanta palet warna dan tipografi antarmuka
 BG_APP = "#F5F7FA"          # Latar utama bersih
 SURFACE = "#FFFFFF"         # Permukaan kartu
 SURFACE_ALT = "#F8FAFC"     # Permukaan sekunder
@@ -56,7 +58,7 @@ LANCZOS = getattr(Image, "Resampling", Image).LANCZOS
 
 root.configure(bg=BG_APP)
 
-# Scrollbar Modern
+# Konfigurasi gaya scrollbar kustom menggunakan ttk
 style = ttk.Style()
 try:
     style.theme_use("clam")
@@ -69,6 +71,7 @@ style.configure(
 )
 style.map("Modern.Vertical.TScrollbar", background=[("active", "#94A3B8")])
 
+# Variabel state global aplikasi dan navigasi
 events = []
 user = None
 konten = None
@@ -82,6 +85,7 @@ scroll_canvases = []
 
 # ================= DATA =================
 
+# Membaca data acara dari events.json dan mengubahnya menjadi objek Event
 def baca_data():
     global events
     if not os.path.exists(FILE):
@@ -105,6 +109,7 @@ def baca_data():
         events = []
 
 
+# Menyimpan seluruh list objek Event ke events.json
 def simpan_data():
     data = [{
         "id": e.id, "nama": e.nama, "kategori": e.kategori, "bidang": e.bidang,
@@ -120,6 +125,7 @@ def simpan_data():
         messagebox.showerror("Kesalahan", f"Gagal menyimpan data:\n{e}")
 
 
+# Mengekspor data acara ke file JSON pilihan pengguna
 def export_events(event=None):
     if not user:
         return
@@ -153,6 +159,7 @@ def export_events(event=None):
 
 # ================= UTILITAS =================
 
+# Mengubah string tanggal ke objek date sesuai format yang didukung
 def parse_tgl(teks, fmt=None):
     formats = (fmt,) if fmt else ("%Y-%m-%d", "%d-%m-%Y")
     for f in formats:
@@ -163,11 +170,13 @@ def parse_tgl(teks, fmt=None):
     return None
 
 
+# Memformat string tanggal menjadi DD-MM-YYYY
 def format_tgl(teks):
     t = parse_tgl(teks)
     return t.strftime("%d-%m-%Y") if t else (teks or "-")
 
 
+# Memformat nilai biaya menjadi "Gratis" atau format Rupiah
 def format_biaya(nilai):
     try:
         nilai = int(nilai)
@@ -176,16 +185,19 @@ def format_biaya(nilai):
         return str(nilai)
 
 
+# Mengecek apakah email pengguna saat ini sudah terdaftar pada suatu event
 def sudah_daftar(e):
     email_user = user["email"].lower() if user else ""
     return any(p.get("email", "").lower() == email_user for p in getattr(e, "peserta", []))
 
 
+# Menghapus seluruh widget anak di dalam wadah Tkinter
 def bersihkan(wadah):
     for w in wadah.winfo_children():
         w.destroy()
 
 
+# Mengambil maksimal 2 huruf inisial dari nama pengguna
 def inisial_nama(nama):
     bagian = [b[0].upper() for b in nama.split() if b]
     return "".join(bagian[:2]) if bagian else "U"
@@ -193,6 +205,7 @@ def inisial_nama(nama):
 
 # ================= KOMPONEN UI MODERN =================
 
+# Membuat label teks dengan gaya default aplikasi
 def label(parent, teks, ukuran=10, warna=TEXT_PRIMARY, tebal=False, wrap=600):
     return tk.Label(
         parent, text=teks, bg=parent["bg"], fg=warna,
@@ -201,6 +214,7 @@ def label(parent, teks, ukuran=10, warna=TEXT_PRIMARY, tebal=False, wrap=600):
     )
 
 
+# Membuat wadah kartu berbingkai tipis dengan efek hover opsional
 def buat_kartu(parent, padx=22, pady=18, bg=SURFACE, hover=False):
     outer = tk.Frame(parent, bg=SHADOW, padx=0, pady=0)
     card = tk.Frame(
@@ -214,6 +228,7 @@ def buat_kartu(parent, padx=22, pady=18, bg=SURFACE, hover=False):
     return outer, card
 
 
+# Membuat badge label kecil (biasanya untuk status atau kategori)
 def badge(parent, teks, bg=ACCENT_SOFT, fg=ACCENT):
     return tk.Label(
         parent, text=teks, bg=bg, fg=fg,
@@ -221,6 +236,7 @@ def badge(parent, teks, bg=ACCENT_SOFT, fg=ACCENT):
     )
 
 
+# Membuat tombol bergaya sesuai varian tema (primary, danger, outline, dll.)
 def tombol(parent, teks, fungsi, varian="primary", padx=14, pady=8):
     tema = {
         "primary": (ACCENT, ACCENT_HOVER, TEXT_LIGHT, ACCENT),
@@ -244,6 +260,7 @@ def tombol(parent, teks, fungsi, varian="primary", padx=14, pady=8):
     return btn
 
 
+# Membuat input Entry berbingkai dengan highlight saat fokus
 def input_field(parent, show=None, width=None, bg=SURFACE):
     wrap = tk.Frame(parent, bg=bg, highlightbackground=BORDER, highlightthickness=1)
     opts = {
@@ -263,6 +280,7 @@ def input_field(parent, show=None, width=None, bg=SURFACE):
     return wrap, ent
 
 
+# Membuat header halaman (judul, keterangan singkat, dan tombol aksi kanan)
 def judul(teks, keterangan="", aksi_kanan=None):
     header = tk.Frame(konten, bg=BG_APP)
     header.pack(fill="x", padx=34, pady=(26, 18))
@@ -279,6 +297,7 @@ def judul(teks, keterangan="", aksi_kanan=None):
         aksi_kanan(kanan)
 
 
+# Memotong dan membulatkan sudut gambar poster menggunakan Pillow
 def buat_poster_rounded(path, ukuran=(150, 100), radius=10):
     img = Image.open(path).convert("RGBA")
     img = ImageOps.fit(img, ukuran, method=LANCZOS)
@@ -292,6 +311,7 @@ def buat_poster_rounded(path, ukuran=(150, 100), radius=10):
     return ImageTk.PhotoImage(hasil)
 
 
+# Menampilkan poster event dengan sudut membulat atau placeholder "Tanpa Poster"
 def gambar(parent, path, ukuran=(156, 104), radius=10, bg=SURFACE):
     if path and not os.path.isabs(path):
         path = os.path.join(BASE, path)
@@ -318,6 +338,7 @@ def gambar(parent, path, ukuran=(156, 104), radius=10, bg=SURFACE):
     ).place(relx=0.5, rely=0.5, anchor="center")
 
 
+# Menggambar avatar lingkaran berisi inisial pengguna di atas Canvas
 def avatar_lingkaran(parent, teks, ukuran=38, bg_parent=SIDEBAR_CARD, fill=ACCENT):
     c = tk.Canvas(parent, width=ukuran, height=ukuran, bg=bg_parent, highlightthickness=0)
     c.create_oval(2, 2, ukuran - 2, ukuran - 2, fill=fill, outline="")
@@ -327,6 +348,7 @@ def avatar_lingkaran(parent, teks, ukuran=38, bg_parent=SIDEBAR_CARD, fill=ACCEN
 
 # ================= SCROLL MOUSE & KEYBOARD LAPTOP =================
 
+# Mencari canvas scroll aktif yang paling relevan untuk widget saat ini
 def _cari_canvas_scroll(widget=None):
     scroll_canvases[:] = [c for c in scroll_canvases if c.winfo_exists()]
     if not scroll_canvases:
@@ -358,6 +380,7 @@ def _cari_canvas_scroll(widget=None):
     return None
 
 
+# Memperbarui scrollregion dan mengecek apakah konten melebihi tinggi canvas
 def _bisa_scroll(canvas):
     bbox = canvas.bbox("all")
     if not bbox:
@@ -366,6 +389,7 @@ def _bisa_scroll(canvas):
     return (bbox[3] - bbox[1]) > canvas.winfo_height()
 
 
+# Menangani scroll roda mouse / trackpad (termasuk batas scroll pada tk.Text)
 def _proses_scroll_mouse(event):
     if isinstance(event.widget, tk.Text):
         first, last = event.widget.yview()
@@ -393,6 +417,7 @@ def _proses_scroll_mouse(event):
     canvas.yview_scroll(langkah, "units")
 
 
+# Menangani navigasi scroll lewat tombol panah, Page Up/Down, Home, dan End
 def _proses_scroll_keyboard(event):
     if isinstance(event.widget, tk.Text):
         return
@@ -421,6 +446,7 @@ def _proses_scroll_keyboard(event):
     return "break"
 
 
+# Mendaftarkan binding global scroll mouse dan keyboard ke root window
 root.bind_all("<MouseWheel>", _proses_scroll_mouse, add="+")
 root.bind_all("<Button-4>", _proses_scroll_mouse, add="+")
 root.bind_all("<Button-5>", _proses_scroll_mouse, add="+")
@@ -431,6 +457,7 @@ for _tombol_scroll in (
     root.bind_all(_tombol_scroll, _proses_scroll_keyboard, add="+")
 
 
+# Membuat pasangan Canvas dan Scrollbar vertikal yang dapat di-scroll otomatis
 def buat_scroll(parent, bg=BG_APP):
     canvas = tk.Canvas(parent, bg=bg, highlightthickness=0, yscrollincrement=20, takefocus=True)
     scroll = ttk.Scrollbar(parent, orient="vertical", command=canvas.yview, style="Modern.Vertical.TScrollbar")
@@ -447,6 +474,7 @@ def buat_scroll(parent, bg=BG_APP):
     return canvas, isi
 
 
+# Menghubungkan tombol Enter dan Numpad Enter ke fungsi handler
 def ikat_enter(widget, fungsi):
     widget.bind("<Return>", fungsi)
     widget.bind("<KP_Enter>", fungsi)
@@ -454,6 +482,7 @@ def ikat_enter(widget, fungsi):
 
 # ================= 1. LOGIN (SPLIT-SCREEN EDITORIAL) =================
 
+# Merender halaman login terbagi dua (panel branding gelap & form kredensial)
 def login():
     bersihkan(root)
     root.configure(bg=SURFACE)
@@ -517,6 +546,7 @@ def login():
     w_sandi, sandi = input_field(box, show="•", width=38)
     w_sandi.pack(fill="x", pady=(0, 22))
 
+    # Memvalidasi email institusi, kata sandi, dan role pengguna sebelum masuk
     def proses_login(event=None):
         global user
         e, p = email.get().strip().lower(), sandi.get().strip()
@@ -556,6 +586,7 @@ def login():
              font=(FONT_FAMILY, 8, "bold")).pack(side="left")
     tk.Frame(sep, bg=BORDER, height=1).pack(side="left", fill="x", expand=True)
 
+    # Mengisi otomatis kredensial akun demo mahasiswa atau penyelenggara
     def isi_demo(em):
         email.delete(0, "end")
         email.insert(0, em)
@@ -571,9 +602,9 @@ def login():
 
     email.focus_set()
 
-
 # ================= 2. HALAMAN UTAMA & NAVIGASI =================
 
+# Mengatur tampilan menu aktif pada sidebar dan mereset gaya menu lainnya
 def set_active_menu(nama_menu):
     global active_menu
     active_menu = nama_menu
@@ -588,6 +619,7 @@ def set_active_menu(nama_menu):
             btn.config(bg=SIDEBAR_BG, fg="#94A3B8", font=(FONT_FAMILY, 10, "normal"))
 
 
+# Membangun tata letak utama: sidebar navigasi, profil user, topbar, dan area konten
 def halaman_utama():
     global konten, menu_buttons
     bersihkan(root)
@@ -620,6 +652,7 @@ def halaman_utama():
     tk.Label(sidebar, text="NAVIGASI", bg=SIDEBAR_BG, fg="#475569",
              font=(FONT_FAMILY, 8, "bold")).pack(anchor="w", padx=24, pady=(0, 8))
 
+    # Membuat satu item tombol navigasi di sidebar lengkap dengan indikator aktif dan hover
     def menu(key, ikon, teks, fungsi):
         wrap = tk.Frame(sidebar, bg=SIDEBAR_BG)
         wrap.pack(fill="x", padx=14, pady=2)
@@ -700,6 +733,7 @@ def halaman_utama():
 
 # ================= 3. DASHBOARD =================
 
+# Merender halaman dashboard berisi hero banner, kartu statistik, dan 5 acara terdekat
 def dashboard():
     bersihkan(konten)
     set_active_menu("dashboard")
@@ -805,13 +839,14 @@ def dashboard():
             badge(kanan, "✓ Terdaftar", bg=SUCCESS_SOFT, fg=SUCCESS_TEXT).pack(side="left", padx=(0, 10))
         tombol(kanan, "Detail", lambda x=e: detail(x, dashboard), varian="outline", padx=14, pady=6).pack(side="left")
 
-
 # ================= 4. JELAJAHI ACARA =================
 
+# Merender halaman pencarian, filter biaya, dan daftar kartu acara
 def daftar_acara():
     bersihkan(konten)
     set_active_menu("jelajahi")
 
+    # Menyediakan tombol aksi khusus penyelenggara (Export JSON & Tambah Acara)
     def aksi_header(parent):
         if user["role"] == "penyelenggara":
             tombol(parent, "Export JSON", export_events, varian="outline").pack(side="left", padx=(0, 8))
@@ -835,6 +870,7 @@ def daftar_acara():
     area = tk.Frame(konten, bg=BG_APP)
     area.pack(fill="both", expand=True, padx=34, pady=(0, 20))
 
+    # Mengubah filter biaya aktif (semua / gratis / berbayar) lalu menyegarkan daftar
     def set_filter(val):
         filter_aktif["nilai"] = val
         for k, b in pill_btns.items():
@@ -857,6 +893,7 @@ def daftar_acara():
         b.pack(side="left", padx=(0, 6))
         pill_btns[key] = b
 
+    # Memfilter acara berdasarkan kata kunci & biaya lalu merender kartu hasilnya
     def tampilkan(event=None):
         bersihkan(area)
         kata = cari.get().lower().strip()
@@ -927,6 +964,7 @@ def daftar_acara():
 
 # ================= 5. KALENDER ACARA =================
 
+# Merender tampilan kalender bulanan interaktif dan panel jadwal tanggal terpilih
 def kalender():
     bersihkan(konten)
     set_active_menu("kalender")
@@ -955,9 +993,11 @@ def kalender():
     tabel = tk.Frame(kiri, bg=SURFACE)
     tabel.pack(fill="both", expand=True)
 
+    # Mengambil daftar acara yang jatuh pada tanggal tertentu
     def acara_tanggal(tgl):
         return [e for e in events if parse_tgl(e.tanggal) == tgl]
 
+    # Memilih tanggal aktif, memperbarui grid kalender, dan menampilkan jadwal di panel kanan
     def pilih_tanggal(tgl):
         global dipilih
         dipilih = tgl
@@ -981,6 +1021,7 @@ def kalender():
             label(item, f"{e.jam_mulai}–{e.jam_selesai}  •  {e.lokasi}", 8, TEXT_SECONDARY, wrap=225).pack(anchor="w", pady=(3, 10))
             tombol(item, "Lihat Detail", lambda x=e: detail(x, lambda: pilih_tanggal(tgl)), varian="outline", pady=5).pack(fill="x")
 
+    # Menggambar ulang header hari dan tombol tanggal pada grid bulan aktif
     def gambar_kalender():
         bersihkan(tabel)
         judul_bulan.config(text=f"{calendar.month_name[bulan]} {tahun}")
@@ -1013,6 +1054,7 @@ def kalender():
                     cursor="hand2", command=lambda t=tgl: pilih_tanggal(t)
                 ).grid(row=baris, column=kolom, sticky="nsew", padx=2, pady=2, ipady=8)
 
+    # Menggeser bulan/tahun kalender ke bulan sebelumnya (-1) atau berikutnya (+1)
     def ubah_bulan(arah):
         global bulan, tahun
         bulan += arah
@@ -1026,9 +1068,9 @@ def kalender():
     tombol(nav_btns, "Berikutnya →", lambda: ubah_bulan(1), varian="outline", padx=10, pady=5).pack(side="left")
     pilih_tanggal(dipilih)
 
-
 # ================= 6. DETAIL ACARA =================
 
+# Membuka jendela detail lengkap acara beserta tombol daftar, batal, atau lihat peserta
 def detail(e, callback_refresh=None):
     win = tk.Toplevel(root)
     win.title(f"Detail Acara — {e.nama}")
@@ -1072,6 +1114,7 @@ def detail(e, callback_refresh=None):
     label(pad, "Deskripsi Acara", 10, TEXT_PRIMARY, True).pack(anchor="w", pady=(0, 6))
     label(pad, e.deskripsi, 10, TEXT_SECONDARY, wrap=550).pack(anchor="w", pady=(0, 24))
 
+    # Menutup jendela detail dan memanggil callback penyegar tampilan jika ada
     def setelah_aksi():
         win.destroy()
         if callback_refresh:
@@ -1090,6 +1133,7 @@ def detail(e, callback_refresh=None):
 
 # ================= 7. PENDAFTARAN, PEMBATALAN & PESERTA =================
 
+# Membuka form pendaftaran mahasiswa, memvalidasi input, lalu menyimpan peserta ke data acara
 def form_daftar(e, callback_refresh=None):
     if sudah_daftar(e):
         messagebox.showinfo("Info", "Anda sudah terdaftar pada acara ini.")
@@ -1116,6 +1160,7 @@ def form_daftar(e, callback_refresh=None):
     form = tk.Frame(win, bg=SURFACE, padx=24, pady=18)
     form.pack(fill="both", expand=True)
 
+    # Membuat field input teks berlabel (mendukung mode readonly) di dalam form pendaftaran
     def buat_ent(teks, nilai="", readonly=False):
         label(form, teks, 9, TEXT_SECONDARY, True).pack(anchor="w", pady=(10, 4))
         w, ent = input_field(form)
@@ -1130,6 +1175,7 @@ def form_daftar(e, callback_refresh=None):
     ent_nim = buat_ent("NIM (Nomor Induk Mahasiswa)")
     ent_hp = buat_ent("No. HP / WhatsApp")
 
+    # Memvalidasi nama, NIM, dan nomor HP lalu menambahkan data pendaftar ke acara
     def konfirmasi_daftar(event=None):
         nama_val, nim_val, hp_val = ent_nama.get().strip(), ent_nim.get().strip(), ent_hp.get().strip()
         if not all((nama_val, nim_val, hp_val)):
@@ -1159,6 +1205,7 @@ def form_daftar(e, callback_refresh=None):
     ent_nim.focus_set()
 
 
+# Membatalkan pendaftaran pengguna aktif pada acara setelah konfirmasi
 def batalkan_pendaftaran(e, callback_refresh=None):
     if not sudah_daftar(e):
         return
@@ -1172,6 +1219,7 @@ def batalkan_pendaftaran(e, callback_refresh=None):
         callback_refresh()
 
 
+# Membuka jendela daftar mahasiswa yang sudah terdaftar pada suatu acara
 def lihat_peserta(e):
     win = tk.Toplevel(root)
     win.title(f"Daftar Peserta — {e.nama}")
@@ -1202,9 +1250,9 @@ def lihat_peserta(e):
         label(card, f"Email: {p.get('email', '-')}  •  No. HP: {p.get('no_hp', '-')}", 9, TEXT_SECONDARY).pack(anchor="w", pady=(3, 1))
         label(card, f"Waktu Daftar: {p.get('waktu_daftar', '-')}", 8, TEXT_MUTED).pack(anchor="w")
 
-
 # ================= 8. KELOLA ACARA (PENYELENGGARA) =================
 
+# Membuka form tambah/edit acara, memvalidasi input, menyalin poster, lalu menyimpan ke JSON
 def form_acara(event=None):
     global poster_pilihan, bulan, tahun, dipilih
     poster_pilihan = None
@@ -1230,6 +1278,7 @@ def form_acara(event=None):
     pad.pack(fill="both", expand=True)
 
     data = {}
+    # Mengambil nilai awal field dari objek event jika sedang mode edit
     def awal(nama):
         return getattr(event, nama, "") if event else ""
 
@@ -1268,6 +1317,7 @@ def form_acara(event=None):
     info_poster = label(p_box, "Belum ada file poster baru dipilih", 9, TEXT_MUTED)
     info_poster.pack(side="left", fill="x", expand=True)
 
+    # Membuka dialog file gambar untuk memilih poster acara baru
     def pilih_poster():
         global poster_pilihan
         file = filedialog.askopenfilename(parent=win, filetypes=[("Gambar", "*.png *.jpg *.jpeg *.webp")])
@@ -1283,6 +1333,7 @@ def form_acara(event=None):
         cur_p.pack(anchor="w")
         gambar(cur_p, event.poster, (156, 104), radius=10, bg=BG_APP)
 
+    # Memvalidasi seluruh kolom, menyalin file poster, dan menambah/memperbarui objek Event
     def simpan():
         global bulan, tahun, dipilih
         nilai = {
@@ -1343,6 +1394,7 @@ def form_acara(event=None):
     canvas.yview_moveto(0)
 
 
+# Menghapus acara terpilih dari daftar setelah konfirmasi lalu menyimpan perubahan
 def hapus(e):
     if messagebox.askyesno("Konfirmasi Hapus", f"Hapus acara '{e.nama}'?"):
         events.remove(e)
@@ -1353,6 +1405,7 @@ def hapus(e):
 
 # ================= 9. MENU KHUSUS MAHASISWA =================
 
+# Merender daftar acara yang belum diikuti mahasiswa sebagai rekomendasi cepat
 def rekomendasi():
     bersihkan(konten)
     set_active_menu("rekomendasi")
@@ -1384,6 +1437,7 @@ def rekomendasi():
         tombol(kanan, "Daftar", lambda x=e: form_daftar(x, rekomendasi), varian="primary", pady=6).pack(side="left")
 
 
+# Merender daftar acara yang sudah diikuti mahasiswa beserta informasi pendaftarannya
 def pendaftaran():
     bersihkan(konten)
     set_active_menu("pendaftaran")
@@ -1423,6 +1477,7 @@ def pendaftaran():
 
 # ================= 10. LOGOUT & KELUAR =================
 
+# Mereset sesi pengguna dan kembali ke halaman login setelah konfirmasi
 def logout():
     global user
     if messagebox.askyesno("Konfirmasi Logout", "Apakah Anda yakin ingin logout dari EventRadar?"):
@@ -1430,6 +1485,7 @@ def logout():
         login()
 
 
+# Menutup aplikasi Tkinter setelah konfirmasi keluar
 def keluar():
     if messagebox.askyesno("Konfirmasi Keluar", "Apakah Anda yakin ingin keluar dari EventRadar?"):
         root.destroy()
@@ -1437,6 +1493,7 @@ def keluar():
 
 # ================= 11. MENJALANKAN APLIKASI =================
 
+# Memuat data awal, membuka layar login, mendaftarkan handler tutup jendela, dan memulai mainloop
 baca_data()
 login()
 root.protocol("WM_DELETE_WINDOW", keluar)

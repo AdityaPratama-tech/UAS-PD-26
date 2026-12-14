@@ -79,8 +79,8 @@ EventRadar-UNESA/
 
 3. **Jalankan aplikasi:**
    ```bash
-  cd "UAS PEMDAS/UAS PEMDAS"
-  python main.py
+   cd "UAS PEMDAS/UAS PEMDAS"
+   python main.py
    ```
 
 ---

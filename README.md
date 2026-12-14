@@ -64,14 +64,13 @@ EventRadar-UNESA/
 
 ---
 
-Cara Menjalankan
-Clone repository ini (atau unduh ZIP lalu ekstrak):
+### Cara Menjalankan
 
-Bash
+1. **Clone repository ini** (atau unduh ZIP lalu ekstrak):
+
+```bash
 git clone [https://github.com/AdityaPratama-tech/UAS-PD-26.git](https://github.com/AdityaPratama-tech/UAS-PD-26.git)
 cd UAS-PD-26
-Pasang dependensi yang diperlukan (khususnya Pillow untuk pemuatan gambar poster):
-
 Bash
 pip install pillow
 Masuk ke direktori kode proyek yang berisi main.py dan jalankan aplikasi:

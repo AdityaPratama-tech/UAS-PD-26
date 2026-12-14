@@ -8,6 +8,9 @@
 
 ## Tim Penyusun
 
+**Dosen Pengampu**
+Sabrina Amelialevi, S.Kom, M.Kom
+
 **Kelompok 4 — Kelas 2026D**  
 Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)  
 Universitas Negeri Surabaya (UNESA) — 2026
@@ -95,5 +98,3 @@ Gunakan salah satu akun berikut untuk mencoba aplikasi:
 | **Penyelenggara** | `panitia@acara.ac.id` | `12345` |
 
 > **Tips:** Halaman *Login* juga menyediakan tombol **Demo Mahasiswa** dan **Demo Penyelenggara** untuk pengisian otomatis.
-
-Dosen pengampu: Sabrina Amelialevi, S.Kom, M.Kom

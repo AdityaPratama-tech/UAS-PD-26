@@ -6,10 +6,14 @@
 
 ---
 
-## Tim Penyusun
+---
 
 **Dosen Pengampu**
 Sabrina Amelialevi, S.Kom, M.Kom
+
+---
+
+## Tim Penyusun
 
 **Kelompok 4 — Kelas 2026D**  
 Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)  

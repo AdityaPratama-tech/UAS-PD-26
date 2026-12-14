@@ -1,70 +1,99 @@
 # UAS-PD-26
 
-# EventRadar
+# EventRadar — UNESA
+
+**EventRadar — UNESA** adalah aplikasi desktop berbasis *Graphical User Interface* (GUI) yang dibangun menggunakan bahasa pemrograman Python (`tkinter`, `tkinter.ttk`, dan `Pillow`). Aplikasi ini dirancang sebagai pusat informasi terpadu untuk mempublikasikan, mencari, menjadwalkan, serta mengelola pendaftaran berbagai kegiatan dan acara kampus di lingkungan Universitas Negeri Surabaya (UNESA).
+
 ---
 
-## Deskripsi Proyek
+## Tim Penyusun
 
-**EventRadar** adalah aplikasi desktop berbasis **Python** dan **Tkinter** (dengan berkas utama `main.py` sekitar 58,5 KB serta modul `models/event.py`) untuk mengelola informasi acara (*event*), pengguna, dan pendaftaran/poster acara secara lokal menggunakan penyimpanan berbasis **JSON** (`events.json`, `users.json`, serta berkas pendukung di folder `data/`) dan aset gambar di `posters/`.
+**Kelompok 4 — Kelas 2026D**  
+Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA)  
+Universitas Negeri Surabaya (UNESA) — 2026
+
+| Nama Anggota | NIM |
+| :--- | :--- |
+| A Ditya Ananda Pratama | 26031554010 |
+| Andrean Massrie Putra | 26031554083 |
+| Qonita Ghevarina | 26031554110 |
 
 ---
 
 ## Fitur Utama
 
-* **Pengelolaan Data Acara (`events.json` & `models/event.py`):** Menyimpan dan merepresentasikan data acara, termasuk dukungan poster acara di folder `posters/` (seperti `poster_1.jpg` hingga `poster_5.png` dan gambar resolusi tinggi).
-* **Manajemen Pengguna & Peran (`users.json` serta jejak `.pyc` `mahasiswa` dan `penyelenggara`):** Menangani akun pengguna dan pembagian peran antara mahasiswa dan penyelenggara pada alur aplikasi.
-* **Pencatatan Pendaftaran / Data Tambahan (`registrations.json` & `event.json`):** Tersedia berkas data pendukung di `data/` (meski beberapa berkas berukuran 2 byte, sehingga perlu dipastikan apakah memang diinisialisasi kosong `[]` atau `{}`).
-* **Antarmuka GUI Desktop Tkinter (`main.py`):** Menyatukan tampilan antarmuka, navigasi, dan pemuatan aset poster/data dalam satu skrip utama.
+Aplikasi ini menerapkan sistem **Role-Based Access Control (RBAC)** berdasarkan domain email saat *login*:
 
----
+### 1. Peran Mahasiswa (`@mhs.unesa.ac.id`)
+* **Dashboard Ringkasan:** Menampilkan statistik Total Acara, Acara Gratis, Acara Diikuti, serta 5 acara mendatang terdekat.
+* **Jelajahi Acara, Pencarian & Filter:** Menelusuri daftar acara lengkap dengan poster, pencarian kata kunci (nama, lokasi, kategori, bidang), serta filter (*Semua Acara*, *Gratis*, *Berbayar*).
+* **Kalender Acara Interaktif:** Tampilan kalender bulanan yang menandai tanggal kegiatan beserta rincian jadwal harian.
+* **Rekomendasi Acara:** Menampilkan saran acara yang belum pernah diikuti oleh mahasiswa.
+* **Pendaftaran & Pembatalan Acara:** Formulir pendaftaran tervalidasi (NIM, No. HP/WhatsApp, anti-duplikasi, dan cek *deadline*) serta menu **Pendaftaran Saya** untuk memantau atau membatalkan pendaftaran.
 
-## Cara Menjalankan
-
-1. **Ekstrak arsip terlebih dahulu** ke folder kerja lokal (misalnya di VS Code) dan arahkan ke folder terdalam yang berisi `main.py` (`UAS PEMDAS/`).
-2. **Pastikan Python 3 terpasang** beserta modul bawaan `tkinter` dan `json` (serta pustaka gambar seperti `Pillow` jika skrip memuat `.jpg`/`.png` di Tkinter).
-3. **Jalankan aplikasi dari terminal** di direktori yang memuat `main.py`:
-```bash
-python main.py
-
-```
-
-
-4. **Perhatikan *working directory*:** Pastikan perintah dijalankan dari folder `UAS PEMDAS` agar *relative path* ke `data/` dan `posters/` terbaca dengan benar.
-
----
-
-## Pengujian
-
-* **Uji Inisialisasi & *Path* File:** Jalankan `main.py` dari direktori proyek dan cek apakah pembacaan `events.json`, `users.json`, serta file gambar di `posters/` berjalan tanpa `FileNotFoundError`.
-* **Uji *Parsing* JSON pada File Kecil/Kosong:** Periksa perilaku aplikasi saat membaca berkas berukuran 2 byte (`event.json`, `registrations.json`, dan `models/events.json`) agar tidak memunculkan `JSONDecodeError`.
-* **Uji Alur Pengguna & Acara:** Coba alur masuk/penggunaan akun (`users.json`), pembuatan/pembaruan data acara (`events.json`), serta pemanggilan poster terkait.
-* **Uji Tampilan GUI & Aset:** Pastikan ukuran gambar di `posters/` (beberapa berukuran hingga ~3,56 MB) tidak membuat jendela Tkinter lambat atau terpotong saat ditampilkan.
+### 2. Peran Penyelenggara (`@acara.ac.id`)
+* **Dashboard Statistik:** Menampilkan Total Acara, Acara Gratis, dan akumulasi Total Pendaftar.
+* **Manajemen Acara (CRUD):** Menambah acara baru, menyunting informasi acara tanpa menghapus data peserta terdaftar, menghapus acara, serta mengunggah gambar poster ke folder lokal.
+* **Pantau Daftar Peserta:** Melihat daftar lengkap mahasiswa yang terdaftar pada setiap acara beserta NIM, email, nomor HP, dan waktu pendaftaran.
+* **Export JSON:** Mengekspor salinan data seluruh acara ke berkas `.json`.
 
 ---
 
 ## Struktur Proyek
 
-Struktur yang teridentifikasi di dalam arsip `UAS PEMDAS BENERAN FIKS.zip` (dengan *nesting* folder awal `UAS PEMDAS BENERAN FIKS/.../UAS PEMDAS/`):
-
 ```text
-UAS PEMDAS/
-├── main.py                      # Skrip utama aplikasi Tkinter (~58,5 KB)
+EventRadar-UNESA/
 ├── data/
-│   ├── event.json               # Berkas data acara (2 byte)
-│   ├── events.json              # Berkas utama data acara (~2,98 KB)
-│   ├── registrations.json       # Berkas data pendaftaran/registrasi (2 byte)
-│   └── users.json               # Berkas data pengguna (353 byte)
+│   ├── events.json       # Penyimpanan lokal data acara & daftar peserta
+│   └── users.json        # Data akun demo
 ├── models/
-│   ├── event.py                 # Model data/kelas Event (~1,17 KB)
-│   ├── events.json              # Berkas events.json di folder models (2 byte)
-│   └── __pycache__/             # Cache bytecode (.pyc: event, mahasiswa, penyelenggara, __init__)
-├── poster/                      # Folder kosong (nama tunggal)
-├── posters/                     # Aset gambar poster (.jpg dan .png, poster_1 s.d. poster_5)
-└── __pycache__/                 # Cache bytecode main.cpython-312.pyc
-
+│   └── event.py          # Kelas Event (Object-Oriented Programming)
+├── posters/              # Direktori penyimpanan lokal gambar poster acara
+├── main.py               # Program utama (GUI, logika, validasi, dan navigasi)
+├── README.md             # Dokumentasi proyek
+└── requirements.txt      # Daftar pustaka eksternal Python
 ```
 
 ---
+
+## Persyaratan Sistem
+
+* **Python 3.8** atau versi lebih baru
+* Pustaka eksternal: **Pillow** (untuk pemrosesan gambar poster)
+* Pustaka standar Python: `tkinter`, `json`, `os`, `shutil`, `calendar`, `datetime`
+
+---
+
+## Cara Instalasi dan Menjalankan Aplikasi
+
+1. **Clone repository ini** (atau unduh sebagai ZIP lalu ekstrak):
+   ```bash
+   git clone https://github.com/username-kamu/EventRadar-UNESA.git
+   cd EventRadar-UNESA
+   ```
+
+2. **Instal pustaka yang dibutuhkan:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Jalankan aplikasi:**
+   ```bash
+   python main.py
+   ```
+
+---
+
+## Akun Demo Login
+
+Gunakan salah satu akun berikut untuk mencoba aplikasi:
+
+| Peran | Email | Kata Sandi |
+| :--- | :--- | :--- |
+| **Mahasiswa** | `mahasiswa@mhs.unesa.ac.id` | `12345` |
+| **Penyelenggara** | `panitia@acara.ac.id` | `12345` |
+
+> **Tips:** Halaman *Login* juga menyediakan tombol **Demo Mahasiswa** dan **Demo Penyelenggara** untuk pengisian otomatis.
 
 Anggota Kelompok:
 1. A Ditya Ananda Pratama - 26031554010

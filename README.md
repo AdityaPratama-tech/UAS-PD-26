@@ -10,7 +10,7 @@
 
 * **Mata Kuliah:** Pemrograman Dasar — Kelas 2026D
 * **Program Studi / Fakultas:** S1 Sains Data, FMIPA — Universitas Negeri Surabaya (UNESA)
-* **Dosen Pengampu:** Sabrina Amelialevi, S.Kom, M.Kom
+* **Dosen Pengampu:** Sabrina Amelialevi, S.Kom., M.Kom.
 * **Kelompok:** Kelompok 4 (2026)
 
 | Nama Anggota | NIM |
